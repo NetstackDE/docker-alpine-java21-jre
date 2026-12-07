@@ -1,4 +1,5 @@
-![Docker Cloud Build Status](https://img.shields.io/docker/cloud/build/netstack/docker-alpine-java21-jre)
+
+[![Docker Build](https://github.com/NetstackDE/docker-alpine-java21-jre/actions/workflows/docker-publish.yml/badge.svg?branch=main)](https://github.com/NetstackDE/docker-alpine-java21-jre/actions/workflows/docker-publish.yml)
 
 # docker-alpine-java21-jre
 
