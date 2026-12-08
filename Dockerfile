@@ -15,6 +15,7 @@ RUN apk upgrade --no-cache && \
       ca-certificates \
       tzdata \
       bash \
+      curl \
     && update-ca-certificates
 
 # Create dedicated non-root runtime user
