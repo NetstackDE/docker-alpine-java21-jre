@@ -1,17 +1,17 @@
-
-FROM alpine:3.24
+FROM alpine:3.25
 
 LABEL org.opencontainers.image.authors="Netstack GmbH"
-LABEL org.opencontainers.image.description="Alpine Linux with OpenJDK 25 Runtime"
+LABEL org.opencontainers.image.description="Alpine Linux with OpenJDK 21 Runtime"
 LABEL org.opencontainers.image.source="https://github.com/NetstackDE/docker-alpine-java21-jre"
 
-ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk
+# Java 21 runtime environment
+ENV JAVA_HOME=/usr/lib/jvm/java-21-openjdk
 ENV PATH="${JAVA_HOME}/bin:${PATH}"
 
 # Update OS packages and install Java runtime
 RUN apk upgrade --no-cache && \
     apk add --no-cache \
-      openjdk21-jre \
+      openjdk21-jre-headless \
       ca-certificates \
       tzdata \
       bash \
@@ -27,8 +27,10 @@ RUN addgroup -S -g 10001 appgroup && \
 
 WORKDIR /app
 
-# Verify Java runtime
-RUN java -version
+# Verify Java runtime and JAVA_HOME
+RUN java -version && \
+    test -x "${JAVA_HOME}/bin/java" && \
+    "${JAVA_HOME}/bin/java" -version
 
 # Run application without root privileges
 USER appuser
